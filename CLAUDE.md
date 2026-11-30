@@ -152,7 +152,7 @@ The `ObserverService` (hosted background service) drives indexing:
 
 ### Indexing logic
 
-Indexing logic lives in a **protocol handler** (`ProtocolHandler` base, concrete subclasses `Proto01Handler`–`Proto24Handler` for L1; `Proto01Handler` for TezosX). For each Tezos protocol version there is a dedicated protocol handler. Each protocol handler contains the following components:
+Indexing logic lives in a **protocol handler** (`ProtocolHandler` base, concrete subclasses `Proto01Handler`–`Proto26Handler` for L1; `Proto01Handler` for TezosX). For each Tezos protocol version there is a dedicated protocol handler. Each protocol handler contains the following components:
 - `Commits` - a bunch of `*Commit` classes, processing each aspect of a block and containing symmetric apply and revert logic (revert is triggered on chain reorg, when the canonical chain diverges from already-indexed blocks)
 - `Rpc` – fetches raw data from the node
 - `Validator` – validates block data

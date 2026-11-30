@@ -23,8 +23,8 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto18
         {
             #region init
             var sender = (await Cache.Addresses.GetExistingAsync(content.RequiredString("source")) as L1User)!;
-            var senderBaker = sender as L1Baker ?? Cache.Addresses.GetBaker(sender.BakerId);
             var staker = (await Cache.Addresses.GetOrCreateAsync(content.RequiredString("destination"), block) as L1User)!;
+            var stakerBaker = staker as L1Baker ?? Cache.Addresses.GetBaker(staker.BakerId);
 
             var result = content.Required("metadata").Required("operation_result");
             var operation = new StakingOperation
@@ -106,16 +106,16 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto18
                         _ => throw new NotImplementedException()
                     };
                     operation.BakerId = operation.Action == StakingAction.Finalize
-                        ? updates.FirstOrDefault(x => x.Type == StakingUpdateType.Finalize)?.BakerId ?? sender.UnstakedBakerId ?? senderBaker?.Id
-                        : updates.FirstOrDefault(x => x.Type != StakingUpdateType.Finalize)?.BakerId ?? senderBaker?.Id;
+                        ? updates.FirstOrDefault(x => x.Type == StakingUpdateType.Finalize)?.BakerId ?? staker.UnstakedBakerId ?? stakerBaker?.Id
+                        : updates.FirstOrDefault(x => x.Type != StakingUpdateType.Finalize)?.BakerId ?? stakerBaker?.Id;
                     operation.StakingUpdatesCount = updates.Count;
                 }
                 else
                 {
                     operation.Amount = 0;
                     operation.BakerId = operation.Action == StakingAction.Finalize
-                        ? sender.UnstakedBakerId ?? senderBaker?.Id
-                        : senderBaker?.Id;
+                        ? staker.UnstakedBakerId ?? stakerBaker?.Id
+                        : stakerBaker?.Id;
                     operation.StakingUpdatesCount = 0;
 
                 }
@@ -165,6 +165,7 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto18
             RevertPayFee(sender, operation.BakerFee);
             sender.Counter = operation.Counter - 1;
             sender.StakingOpsCount--;
+            sender.Revealed = true;
 
             if (staker != sender)
             {

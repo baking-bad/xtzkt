@@ -22,8 +22,14 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto14
 
         protected override void RevertResult(L1RevealOperation op, L1Address sender)
         {
-            if (op.Status != OperationStatus.Applied) return;
-            base.RevertResult(op, sender);
+            if (op.Status == OperationStatus.Applied)
+            {
+                base.RevertResult(op, sender);
+            }
+            else if (sender is L1User user && op.Errors?.Contains("previously_revealed_key") != true)
+            {
+                user.Revealed = false;
+            }
         }
     }
 }

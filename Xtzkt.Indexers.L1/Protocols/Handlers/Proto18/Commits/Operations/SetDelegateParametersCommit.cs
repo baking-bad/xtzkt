@@ -117,6 +117,7 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto18
             RevertPayFee(sender, operation.BakerFee);
             sender.Counter = operation.Counter - 1;
             sender.SetDelegateParametersOpsCount--;
+            sender.Revealed = true;
 
             Cache.Chain.Get().SetDelegateParametersOpsCount--;
             #endregion

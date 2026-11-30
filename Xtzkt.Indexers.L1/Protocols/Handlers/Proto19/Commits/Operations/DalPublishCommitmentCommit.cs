@@ -86,6 +86,7 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto19
             RevertPayFee(sender, operation.BakerFee);
             sender.Counter = operation.Counter - 1;
             sender.DalPublishCommitmentOpsCount--;
+            sender.Revealed = true;
 
             Cache.Chain.Get().DalPublishCommitmentOpsCount--;
             #endregion

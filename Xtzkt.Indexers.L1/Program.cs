@@ -130,6 +130,7 @@ while (true)
                 "NetXdQprcVkpaWU" => "mainnet",
                 "NetXsqzbfFenSTS" => "shadownet",
                 "NetXpX8WSZkAZZA" => "ushuaianet",
+                "NetXau5Yq8KtHFk" => "ushuaia2net",
                 _ => "private"
             };
 

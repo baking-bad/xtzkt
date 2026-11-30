@@ -94,6 +94,7 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto15
             RevertPayFee(sender, operation.BakerFee);
             sender.Counter = operation.Counter - 1;
             sender.UpdateSecondaryKeyCount--;
+            (sender as L1User)!.Revealed = true;
 
             Cache.Chain.Get().UpdateSecondaryKeyOpsCount--;
             #endregion

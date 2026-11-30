@@ -90,7 +90,7 @@ namespace Xtzkt.Indexers.L1.Protocols.Proto22
         async Task<int> GetAttester(int level, int slot)
         {
             var chain = Cache.Chain.Get();
-            var cycleIndex = Context.Protocol.GetCycle(level);
+            var cycleIndex = Cache.Protocols.GetCycle(level);
             var cycle = await Db.Cycles.SingleAsync(x => x.ChainId == chain.Id && x.Index == cycleIndex);
 
             var bakerCycles = await Cache.BakerCycles.GetAsync(cycle.Index);

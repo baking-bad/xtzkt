@@ -102,6 +102,19 @@ public class L1ProtocolsCache(XtzktContext db, ChainConfig chain)
                 ?? throw new Exception($"Protocol for cycle {cycle} doesn't exist");
     }
 
+    public L1Protocol FindByLevel(int level)
+    {
+        return CachedById.Values
+            .OrderByDescending(x => x.Id)
+            .FirstOrDefault(x => x.FirstLevel <= level)
+                ?? throw new Exception($"Protocol for level {level} doesn't exist");
+    }
+
+    public int GetCycle(int level)
+    {
+        return FindByLevel(level).GetCycle(level);
+    }
+
     public int GetCycleStart(int cycle)
     {
         return FindByCycle(cycle).GetCycleStart(cycle);

@@ -42,10 +42,10 @@ namespace Xtzkt.Indexers.L1.Protocols
 
         public void Apply()
         {
-            if (Address?.Type == AddressType.L1User && (Address.Balance == 0 || Address.Balance - Change == 0))
+            if (Address is L1User { Type: AddressType.L1User, StakedPseudotokens: null } user && (user.Balance == 0 || user.Balance - Change == 0))
             {
-                (Address as L1User)!.Counter = Proto.Cache.Chain.GetManagerCounter();
-                (Address as L1User)!.Revealed = false;
+                user.Counter = Proto.Cache.Chain.GetManagerCounter();
+                user.Revealed = false;
             }
 
             NormalizeFees();
