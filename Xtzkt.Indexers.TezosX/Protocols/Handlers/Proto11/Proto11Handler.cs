@@ -8,7 +8,7 @@ using Xtzkt.Indexers.TezosX.Services;
 
 namespace Xtzkt.Indexers.TezosX.Protocols;
 
-// Horus, kernel 8.0
+// Horus, kernel 8.0 - 8.1
 public class Proto11Handler(
     EvmNode evmRpc,
     TezosNode michelsonRpc,

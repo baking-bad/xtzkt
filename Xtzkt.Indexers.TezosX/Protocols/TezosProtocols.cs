@@ -86,6 +86,8 @@ namespace Xtzkt.Indexers.TezosX
                 "0x00e65e70dcbb99681c8a75eb1425b24ae8114a2f79f665ed8ecba905ab5285f595" => services.GetRequiredService<Proto10Handler>(),
                 // Horus 8.0
                 "0x0098890c787a228c5c170059915e99af5d991e9d37505148f3ddf1e66186ec84eb" => services.GetRequiredService<Proto11Handler>(),
+                // Horus 8.1
+                "0x00313685b93215b8d7a82d938b5b06a50f2e5d5bcd66f681036a28e81f9946aec0" => services.GetRequiredService<Proto11Handler>(),
 
                 // TODO: remove it after previewnet reset
                 "0x00a237d1781d29dbcc7b9621684831f7c553946aca808acaf404d6818dc39b18e3" => services.GetRequiredService<Proto10Handler>(), // v0.1
